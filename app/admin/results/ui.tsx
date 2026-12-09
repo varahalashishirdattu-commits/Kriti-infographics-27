@@ -1,7 +1,7 @@
 "use client";
 import {useState} from "react";
 import {createClient} from "@/lib/supabase/client";
-export default function ResultsClient({results,revealed}:{results:any[];revealed:boolean}){
+export default function ResultsClient({results,revealed}:{results:any;revealed:boolean}){
  const [show,setShow]=useState(revealed);const [msg,setMsg]=useState("");const supabase=createClient();
  const presenter=[...(results?.presentations||[])].sort((a:any,b:any)=>b.correct_total-a.correct_total);
  const delegateRank=[...(results?.delegates||[])].sort((a:any,b:any)=>b.score-a.score);

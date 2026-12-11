@@ -442,17 +442,17 @@ export default function AdminClient({
   );
 
   return (
-    <main style={{ minHeight: "100vh", background: "#080f1e", color: "#f8fafc", padding: "18px 16px 36px" }}>
+    <main style={{ minHeight: "100vh", background: "#070607", color: "#f8fafc", padding: "18px 16px 36px" }}>
       <div style={{ maxWidth: "1180px", margin: "0 auto" }}>
         <header style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "12px", paddingBottom: "16px", borderBottom: "1px solid rgba(255,255,255,0.1)", marginBottom: "18px" }}>
           <div>
-            <div style={{ fontSize: "12px", color: "#22d3ee", fontWeight: 800, letterSpacing: "0.1em" }}>KRITI ’27</div>
+            <div style={{ fontSize: "12px", color: "#dc2626", fontWeight: 800, letterSpacing: "0.1em" }}>KRITI ’27</div>
             <h1 style={{ fontSize: "22px", fontWeight: 900, margin: "2px 0 0" }}>ORGANISER ADMIN DASHBOARD</h1>
           </div>
 
           <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
             {notice && (
-              <span style={{ background: "rgba(34, 211, 238, 0.16)", border: "1px solid #22d3ee", color: "#67e8f9", padding: "7px 14px", borderRadius: "999px", fontSize: "13px", fontWeight: 700 }}>
+              <span style={{ background: "rgba(220, 38, 38, 0.16)", border: "1px solid #dc2626", color: "#fca5a5", padding: "7px 14px", borderRadius: "999px", fontSize: "13px", fontWeight: 700 }}>
                 {notice}
               </span>
             )}
@@ -464,9 +464,9 @@ export default function AdminClient({
                 borderRadius: "10px",
                 fontSize: "13px",
                 fontWeight: 800,
-                border: tab === "control" ? "1.5px solid #22d3ee" : "1px solid rgba(255,255,255,0.14)",
-                background: tab === "control" ? "rgba(34, 211, 238, 0.16)" : "rgba(255,255,255,0.05)",
-                color: tab === "control" ? "#22d3ee" : "#cbd5e1",
+                border: tab === "control" ? "1.5px solid #dc2626" : "1px solid rgba(255,255,255,0.14)",
+                background: tab === "control" ? "rgba(220, 38, 38, 0.16)" : "rgba(255,255,255,0.05)",
+                color: tab === "control" ? "#dc2626" : "#e7e2dd",
                 cursor: "pointer",
               }}
             >
@@ -485,7 +485,7 @@ export default function AdminClient({
                 fontWeight: 800,
                 border: tab === "results" ? "1.5px solid #10b981" : "1px solid rgba(255,255,255,0.14)",
                 background: tab === "results" ? "rgba(16, 185, 129, 0.16)" : "rgba(255,255,255,0.05)",
-                color: tab === "results" ? "#4ade80" : "#cbd5e1",
+                color: tab === "results" ? "#4ade80" : "#e7e2dd",
                 cursor: "pointer",
               }}
             >
@@ -503,21 +503,21 @@ export default function AdminClient({
         {tab === "results" ? (
           <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "12px" }}>
-              <div style={{ background: "#0d1629", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "14px", padding: "16px" }}>
-                <div style={{ fontSize: "12px", color: "#94a3b8", fontWeight: 700 }}>LIVE RESPONSES RECEIVED</div>
+              <div style={{ background: "#120c0e", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "14px", padding: "16px" }}>
+                <div style={{ fontSize: "12px", color: "#a8a29e", fontWeight: 700 }}>LIVE RESPONSES RECEIVED</div>
                 <div style={{ fontSize: "28px", fontWeight: 900, color: "#4ade80", marginTop: "4px" }}>{submissions.length}</div>
               </div>
-              <div style={{ background: "#0d1629", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "14px", padding: "16px" }}>
-                <div style={{ fontSize: "12px", color: "#94a3b8", fontWeight: 700 }}>ACTIVE DELEGATES</div>
-                <div style={{ fontSize: "28px", fontWeight: 900, color: "#22d3ee", marginTop: "4px" }}>{delegateStandings.length}</div>
+              <div style={{ background: "#120c0e", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "14px", padding: "16px" }}>
+                <div style={{ fontSize: "12px", color: "#a8a29e", fontWeight: 700 }}>ACTIVE DELEGATES</div>
+                <div style={{ fontSize: "28px", fontWeight: 900, color: "#dc2626", marginTop: "4px" }}>{delegateStandings.length}</div>
               </div>
-              <div style={{ background: "#0d1629", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "14px", padding: "16px" }}>
-                <div style={{ fontSize: "12px", color: "#94a3b8", fontWeight: 700 }}>TOTAL PRESENTATIONS</div>
+              <div style={{ background: "#120c0e", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "14px", padding: "16px" }}>
+                <div style={{ fontSize: "12px", color: "#a8a29e", fontWeight: 700 }}>TOTAL PRESENTATIONS</div>
                 <div style={{ fontSize: "28px", fontWeight: 900, color: "#f8fafc", marginTop: "4px" }}>{presentations.length}</div>
               </div>
             </div>
 
-            <section style={{ background: "#0d1629", border: "1px solid rgba(239, 68, 68, 0.35)", borderRadius: "16px", padding: "16px" }}>
+            <section style={{ background: "#120c0e", border: "1px solid rgba(239, 68, 68, 0.35)", borderRadius: "16px", padding: "16px" }}>
               <div style={{ fontSize: "13px", fontWeight: 900, color: "#fca5a5", marginBottom: "10px" }}>
                 SESSION DATA & QUESTION CLEANUP
               </div>
@@ -571,13 +571,13 @@ export default function AdminClient({
             </section>
 
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "18px", alignItems: "start" }}>
-              <section style={{ background: "#0d1629", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "16px", padding: "16px" }}>
+              <section style={{ background: "#120c0e", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "16px", padding: "16px" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "10px", marginBottom: "14px" }}>
                   <h2 style={{ fontSize: "16px", fontWeight: 900, margin: 0 }}>PRESENTATION SCORES</h2>
                   <button
                     type="button"
                     onClick={() => setSortByScore((s) => !s)}
-                    style={{ background: "rgba(34, 211, 238, 0.14)", border: "1px solid #22d3ee", color: "#22d3ee", padding: "6px 12px", borderRadius: "8px", fontSize: "12px", fontWeight: 800, cursor: "pointer" }}
+                    style={{ background: "rgba(220, 38, 38, 0.14)", border: "1px solid #dc2626", color: "#dc2626", padding: "6px 12px", borderRadius: "8px", fontSize: "12px", fontWeight: 800, cursor: "pointer" }}
                   >
                     {sortByScore ? "Sorted: Highest Score" : "Sort by Highest Score"}
                   </button>
@@ -600,7 +600,7 @@ export default function AdminClient({
                         }}
                       >
                         <div style={{ minWidth: 0 }}>
-                          <div style={{ fontSize: "12px", color: "#22d3ee", fontWeight: 800 }}>
+                          <div style={{ fontSize: "12px", color: "#dc2626", fontWeight: 800 }}>
                             Presentation #{p.number} {activeId === p.id ? "· ● LIVE" : ""}
                           </div>
                           <div style={{ fontSize: "14px", fontWeight: 700, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
@@ -611,7 +611,7 @@ export default function AdminClient({
                           <div style={{ fontSize: "15px", fontWeight: 900, color: "#4ade80" }}>
                             {p.totalScore} pts
                           </div>
-                          <div style={{ fontSize: "11px", color: "#94a3b8" }}>
+                          <div style={{ fontSize: "11px", color: "#a8a29e" }}>
                             {subCount} resp · avg {p.avgScore}/5
                           </div>
                         </div>
@@ -621,10 +621,10 @@ export default function AdminClient({
                 </div>
               </section>
 
-              <section style={{ background: "#0d1629", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "16px", padding: "16px" }}>
+              <section style={{ background: "#120c0e", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "16px", padding: "16px" }}>
                 <h2 style={{ fontSize: "16px", fontWeight: 900, margin: "0 0 14px" }}>DELEGATE LEADERBOARD</h2>
                 {delegateStandings.length === 0 ? (
-                  <p style={{ color: "#94a3b8", fontSize: "14px", margin: 0 }}>No delegate responses recorded yet.</p>
+                  <p style={{ color: "#a8a29e", fontSize: "14px", margin: 0 }}>No delegate responses recorded yet.</p>
                 ) : (
                   <div style={{ display: "flex", flexDirection: "column", gap: "8px", maxHeight: "65vh", overflowY: "auto" }}>
                     {delegateStandings.map((d, idx) => (
@@ -633,9 +633,9 @@ export default function AdminClient({
                         style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "10px 12px", borderRadius: "10px", background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)" }}
                       >
                         <div style={{ minWidth: 0 }}>
-                          <span style={{ fontSize: "13px", fontWeight: 900, color: "#22d3ee", marginRight: "8px" }}>#{idx + 1}</span>
+                          <span style={{ fontSize: "13px", fontWeight: 900, color: "#dc2626", marginRight: "8px" }}>#{idx + 1}</span>
                           <span style={{ fontSize: "14px", fontWeight: 700 }}>{d.name}</span>
-                          <div style={{ fontSize: "11px", color: "#94a3b8", marginTop: "2px" }}>{d.rounds} presentation(s) answered</div>
+                          <div style={{ fontSize: "11px", color: "#a8a29e", marginTop: "2px" }}>{d.rounds} presentation(s) answered</div>
                         </div>
                         <div style={{ fontSize: "15px", fontWeight: 900, color: "#f8fafc" }}>{d.totalScore} pts</div>
                       </div>
@@ -647,23 +647,23 @@ export default function AdminClient({
           </div>
         ) : (
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "18px", alignItems: "start" }}>
-            <aside style={{ background: "#0d1629", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "16px", padding: "14px" }}>
+            <aside style={{ background: "#120c0e", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "16px", padding: "14px" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "10px" }}>
-                <span style={{ fontSize: "12px", fontWeight: 800, letterSpacing: "0.08em", color: "#94a3b8" }}>
+                <span style={{ fontSize: "12px", fontWeight: 800, letterSpacing: "0.08em", color: "#a8a29e" }}>
                   PRESENTATIONS ({presentations.length})
                 </span>
                 <button
                   type="button"
                   onClick={openAddPresentationForm}
-                  style={{ background: "#22d3ee", color: "#06101f", border: "none", borderRadius: "8px", padding: "6px 11px", fontSize: "12px", fontWeight: 900, cursor: "pointer" }}
+                  style={{ background: "#dc2626", color: "#ffffff", border: "none", borderRadius: "8px", padding: "6px 11px", fontSize: "12px", fontWeight: 900, cursor: "pointer" }}
                 >
                   + Add Presentation
                 </button>
               </div>
 
               {showAddForm && (
-                <div style={{ background: "#080f1e", border: "1px solid #22d3ee", borderRadius: "12px", padding: "11px", marginBottom: "12px" }}>
-                  <div style={{ fontSize: "12px", fontWeight: 800, color: "#22d3ee", marginBottom: "8px" }}>New Presentation</div>
+                <div style={{ background: "#070607", border: "1px solid #dc2626", borderRadius: "12px", padding: "11px", marginBottom: "12px" }}>
+                  <div style={{ fontSize: "12px", fontWeight: 800, color: "#dc2626", marginBottom: "8px" }}>New Presentation</div>
                   <div style={{ display: "flex", gap: "8px", marginBottom: "8px" }}>
                     <input
                       type="number"
@@ -671,21 +671,21 @@ export default function AdminClient({
                       value={newNumber}
                       onChange={(e) => setNewNumber(e.target.value)}
                       placeholder="#"
-                      style={{ width: "68px", background: "#0d1629", border: "1px solid rgba(255,255,255,0.18)", color: "#f8fafc", padding: "8px", borderRadius: "8px", fontSize: "14px", fontWeight: 700 }}
+                      style={{ width: "68px", background: "#120c0e", border: "1px solid rgba(255,255,255,0.18)", color: "#f8fafc", padding: "8px", borderRadius: "8px", fontSize: "14px", fontWeight: 700 }}
                     />
                     <input
                       type="text"
                       value={newTitle}
                       onChange={(e) => setNewTitle(e.target.value)}
                       placeholder="Presentation topic..."
-                      style={{ flex: 1, minWidth: 0, background: "#0d1629", border: "1px solid rgba(255,255,255,0.18)", color: "#f8fafc", padding: "8px 10px", borderRadius: "8px", fontSize: "14px" }}
+                      style={{ flex: 1, minWidth: 0, background: "#120c0e", border: "1px solid rgba(255,255,255,0.18)", color: "#f8fafc", padding: "8px 10px", borderRadius: "8px", fontSize: "14px" }}
                     />
                   </div>
                   <div style={{ display: "flex", gap: "8px", justifyContent: "flex-end" }}>
                     <button
                       type="button"
                       onClick={() => setShowAddForm(false)}
-                      style={{ background: "transparent", border: "1px solid rgba(255,255,255,0.18)", color: "#cbd5e1", padding: "6px 10px", borderRadius: "8px", fontSize: "12px", cursor: "pointer" }}
+                      style={{ background: "transparent", border: "1px solid rgba(255,255,255,0.18)", color: "#e7e2dd", padding: "6px 10px", borderRadius: "8px", fontSize: "12px", cursor: "pointer" }}
                     >
                       Cancel
                     </button>
@@ -693,7 +693,7 @@ export default function AdminClient({
                       type="button"
                       disabled={busyKey === "add-pres"}
                       onClick={handleAddPresentation}
-                      style={{ background: "#10b981", border: "none", color: "#042f2e", padding: "6px 12px", borderRadius: "8px", fontSize: "12px", fontWeight: 900, cursor: "pointer" }}
+                      style={{ background: "#10b981", border: "none", color: "#ffffff", padding: "6px 12px", borderRadius: "8px", fontSize: "12px", fontWeight: 900, cursor: "pointer" }}
                     >
                       {busyKey === "add-pres" ? "Adding..." : "Create"}
                     </button>
@@ -706,7 +706,7 @@ export default function AdminClient({
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Quick-search number or topic..."
-                style={{ width: "100%", boxSizing: "border-box", background: "#080f1e", border: "1px solid rgba(255,255,255,0.14)", color: "#f8fafc", padding: "10px 12px", borderRadius: "10px", fontSize: "14px", marginBottom: "12px" }}
+                style={{ width: "100%", boxSizing: "border-box", background: "#070607", border: "1px solid rgba(255,255,255,0.14)", color: "#f8fafc", padding: "10px 12px", borderRadius: "10px", fontSize: "14px", marginBottom: "12px" }}
               />
               <div style={{ display: "flex", flexDirection: "column", gap: "8px", maxHeight: "68vh", overflowY: "auto" }}>
                 {filteredPresentations.map((p) => {
@@ -725,18 +725,18 @@ export default function AdminClient({
                         padding: "11px 12px",
                         borderRadius: "12px",
                         cursor: "pointer",
-                        background: isSelected ? "rgba(34, 211, 238, 0.12)" : "rgba(255,255,255,0.03)",
-                        border: isSelected ? "1.5px solid #22d3ee" : "1px solid rgba(255,255,255,0.08)",
+                        background: isSelected ? "rgba(220, 38, 38, 0.12)" : "rgba(255,255,255,0.03)",
+                        border: isSelected ? "1.5px solid #dc2626" : "1px solid rgba(255,255,255,0.08)",
                       }}
                     >
                       <div style={{ minWidth: 0 }}>
-                        <div style={{ fontSize: "12px", color: "#94a3b8", fontWeight: 700 }}>
+                        <div style={{ fontSize: "12px", color: "#a8a29e", fontWeight: 700 }}>
                           Presentation {p.number} {respCount > 0 ? `· ${respCount} resp` : ""}
                         </div>
                         <div style={{ fontSize: "14px", fontWeight: 700, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                           {p.title}
                         </div>
-                        <div style={{ fontSize: "11px", fontWeight: 800, marginTop: "3px", color: isLive ? "#4ade80" : "#64748b" }}>
+                        <div style={{ fontSize: "11px", fontWeight: 800, marginTop: "3px", color: isLive ? "#4ade80" : "#78716c" }}>
                           {isLive ? "● LIVE · ON" : "🔒 LOCKED · OFF"}
                         </div>
                       </div>
@@ -756,7 +756,7 @@ export default function AdminClient({
                           border: "none",
                           cursor: "pointer",
                           background: isLive ? "#10b981" : "rgba(255,255,255,0.12)",
-                          color: isLive ? "#042f2e" : "#e2e8f0",
+                          color: isLive ? "#ffffff" : "#e2e8f0",
                         }}
                       >
                         {isLive ? "ON" : "OFF"}
@@ -768,9 +768,9 @@ export default function AdminClient({
             </aside>
 
             {selectedPresentation ? (
-              <section style={{ background: "#0d1629", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "16px", padding: "18px" }}>
+              <section style={{ background: "#120c0e", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "16px", padding: "18px" }}>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", alignItems: "center", marginBottom: "14px" }}>
-                  <span style={{ fontSize: "14px", fontWeight: 900, color: "#22d3ee" }}>
+                  <span style={{ fontSize: "14px", fontWeight: 900, color: "#dc2626" }}>
                     PRESENTATION #{selectedPresentation.number}
                   </span>
                   <input
@@ -778,13 +778,13 @@ export default function AdminClient({
                     value={topicDraft}
                     onChange={(e) => setTopicDraft(e.target.value)}
                     placeholder="Presentation topic title"
-                    style={{ flex: 1, minWidth: "180px", background: "#080f1e", border: "1px solid rgba(255,255,255,0.16)", color: "#f8fafc", padding: "9px 12px", borderRadius: "10px", fontSize: "15px", fontWeight: 700 }}
+                    style={{ flex: 1, minWidth: "180px", background: "#070607", border: "1px solid rgba(255,255,255,0.16)", color: "#f8fafc", padding: "9px 12px", borderRadius: "10px", fontSize: "15px", fontWeight: 700 }}
                   />
                   <button
                     type="button"
                     disabled={busyKey === "topic"}
                     onClick={saveTopic}
-                    style={{ background: "#1e293b", border: "1px solid rgba(255,255,255,0.18)", color: "#f8fafc", padding: "9px 14px", borderRadius: "10px", fontSize: "13px", fontWeight: 700, cursor: "pointer" }}
+                    style={{ background: "#1c1315", border: "1px solid rgba(255,255,255,0.18)", color: "#f8fafc", padding: "9px 14px", borderRadius: "10px", fontSize: "13px", fontWeight: 700, cursor: "pointer" }}
                   >
                     Save Topic
                   </button>
@@ -826,7 +826,7 @@ export default function AdminClient({
                     <div style={{ fontSize: "14px", fontWeight: 900 }}>
                       {isSelectedLive ? "ACCEPTING RESPONSES (LIVE)" : "PRESENTATION LOCKED"}
                     </div>
-                    <div style={{ fontSize: "12px", color: isSelectedLive ? "#6ee7b7" : "#94a3b8", marginTop: "2px" }}>
+                    <div style={{ fontSize: "12px", color: isSelectedLive ? "#6ee7b7" : "#a8a29e", marginTop: "2px" }}>
                       {isSelectedLive
                         ? "● LIVE: Delegates can tap this presentation and answer now"
                         : "Hidden from delegates until you switch this ON"}
@@ -843,8 +843,8 @@ export default function AdminClient({
                       fontWeight: 900,
                       border: "none",
                       cursor: "pointer",
-                      background: isSelectedLive ? "#10b981" : "#334155",
-                      color: isSelectedLive ? "#042f2e" : "#f8fafc",
+                      background: isSelectedLive ? "#10b981" : "#291d20",
+                      color: isSelectedLive ? "#ffffff" : "#f8fafc",
                     }}
                   >
                     {isSelectedLive ? "ON · Turn OFF" : "OFF · Turn ON"}
@@ -859,8 +859,8 @@ export default function AdminClient({
                         key={q.position}
                         style={{
                           borderRadius: "14px",
-                          background: isExpanded ? "rgba(15, 31, 56, 0.9)" : "rgba(255,255,255,0.03)",
-                          border: isExpanded ? "1.5px solid #38bdf8" : "1px solid rgba(255,255,255,0.1)",
+                          background: isExpanded ? "rgba(32, 14, 18, 0.9)" : "rgba(255,255,255,0.03)",
+                          border: isExpanded ? "1.5px solid #dc2626" : "1px solid rgba(255,255,255,0.1)",
                           overflow: "hidden",
                         }}
                       >
@@ -869,10 +869,10 @@ export default function AdminClient({
                           style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "10px", padding: "13px 15px", cursor: "pointer" }}
                         >
                           <div style={{ flex: 1, minWidth: "180px" }}>
-                            <span style={{ fontSize: "14px", fontWeight: 800, color: "#38bdf8", marginRight: "8px" }}>
+                            <span style={{ fontSize: "14px", fontWeight: 800, color: "#dc2626", marginRight: "8px" }}>
                               Question {q.position}:
                             </span>
-                            <span style={{ fontSize: "14px", color: q.question_text ? "#f8fafc" : "#64748b" }}>
+                            <span style={{ fontSize: "14px", color: q.question_text ? "#f8fafc" : "#78716c" }}>
                               {q.question_text || "Tap to add question and options"}
                             </span>
                           </div>
@@ -890,13 +890,13 @@ export default function AdminClient({
                                 fontWeight: 800,
                                 border: "none",
                                 cursor: "pointer",
-                                background: q.is_active ? "#10b981" : "#334155",
-                                color: q.is_active ? "#042f2e" : "#cbd5e1",
+                                background: q.is_active ? "#10b981" : "#291d20",
+                                color: q.is_active ? "#ffffff" : "#e7e2dd",
                               }}
                             >
                               {q.is_active ? "Q ON" : "Q OFF"}
                             </button>
-                            <span style={{ fontSize: "12px", color: "#94a3b8", fontWeight: 700 }}>
+                            <span style={{ fontSize: "12px", color: "#a8a29e", fontWeight: 700 }}>
                               {isExpanded ? "▲ Close" : "✎ Edit"}
                             </span>
                           </div>
@@ -904,7 +904,7 @@ export default function AdminClient({
 
                         {isExpanded && (
                           <div style={{ padding: "4px 15px 16px", borderTop: "1px solid rgba(255,255,255,0.08)" }}>
-                            <label style={{ display: "block", fontSize: "12px", color: "#94a3b8", margin: "12px 0 6px", fontWeight: 700 }}>
+                            <label style={{ display: "block", fontSize: "12px", color: "#a8a29e", margin: "12px 0 6px", fontWeight: 700 }}>
                               Question Text
                             </label>
                             <input
@@ -918,7 +918,7 @@ export default function AdminClient({
                                 )
                               }
                               placeholder={`Enter Question ${q.position}...`}
-                              style={{ width: "100%", boxSizing: "border-box", background: "#080f1e", border: "1px solid rgba(255,255,255,0.16)", color: "#f8fafc", padding: "10px 12px", borderRadius: "10px", fontSize: "14px", marginBottom: "12px" }}
+                              style={{ width: "100%", boxSizing: "border-box", background: "#070607", border: "1px solid rgba(255,255,255,0.16)", color: "#f8fafc", padding: "10px 12px", borderRadius: "10px", fontSize: "14px", marginBottom: "12px" }}
                             />
 
                             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "10px", marginBottom: "14px" }}>
@@ -930,12 +930,12 @@ export default function AdminClient({
                                     style={{
                                       padding: "9px 10px",
                                       borderRadius: "10px",
-                                      background: isCorrect ? "rgba(16, 185, 129, 0.14)" : "#080f1e",
+                                      background: isCorrect ? "rgba(16, 185, 129, 0.14)" : "#070607",
                                       border: isCorrect ? "1.5px solid #10b981" : "1px solid rgba(255,255,255,0.12)",
                                     }}
                                   >
                                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "6px" }}>
-                                      <span style={{ fontSize: "12px", fontWeight: 800, color: "#94a3b8" }}>Option {letter}</span>
+                                      <span style={{ fontSize: "12px", fontWeight: 800, color: "#a8a29e" }}>Option {letter}</span>
                                       <button
                                         type="button"
                                         onClick={() =>
@@ -953,7 +953,7 @@ export default function AdminClient({
                                           border: "none",
                                           cursor: "pointer",
                                           background: isCorrect ? "#10b981" : "rgba(255,255,255,0.1)",
-                                          color: isCorrect ? "#042f2e" : "#cbd5e1",
+                                          color: isCorrect ? "#ffffff" : "#e7e2dd",
                                         }}
                                       >
                                         {isCorrect ? "✓ Correct" : "Mark Correct"}
@@ -985,7 +985,7 @@ export default function AdminClient({
                                 type="button"
                                 disabled={busyKey === `q-${q.position}`}
                                 onClick={() => saveSingleQuestion(q)}
-                                style={{ background: "#22d3ee", color: "#06101f", fontWeight: 800, fontSize: "13px", padding: "9px 18px", borderRadius: "10px", border: "none", cursor: "pointer" }}
+                                style={{ background: "#dc2626", color: "#ffffff", fontWeight: 800, fontSize: "13px", padding: "9px 18px", borderRadius: "10px", border: "none", cursor: "pointer" }}
                               >
                                 {busyKey === `q-${q.position}` ? "Saving..." : `Save Question ${q.position}`}
                               </button>
@@ -1002,14 +1002,14 @@ export default function AdminClient({
                     type="button"
                     disabled={busyKey === "save-all"}
                     onClick={saveAllQuestions}
-                    style={{ background: "#22d3ee", color: "#06101f", fontWeight: 900, fontSize: "14px", padding: "11px 22px", borderRadius: "12px", border: "none", cursor: "pointer" }}
+                    style={{ background: "#dc2626", color: "#ffffff", fontWeight: 900, fontSize: "14px", padding: "11px 22px", borderRadius: "12px", border: "none", cursor: "pointer" }}
                   >
                     {busyKey === "save-all" ? "Saving..." : "Save All Questions"}
                   </button>
                 </div>
               </section>
             ) : (
-              <section style={{ background: "#0d1629", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "16px", padding: "24px", textAlign: "center", color: "#94a3b8" }}>
+              <section style={{ background: "#120c0e", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "16px", padding: "24px", textAlign: "center", color: "#a8a29e" }}>
                 Tap <strong>+ Add Presentation</strong> on the left to create your first presentation.
               </section>
             )}

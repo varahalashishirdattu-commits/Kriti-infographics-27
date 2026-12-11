@@ -387,7 +387,6 @@ export default function AdminClient({
     flash("Session wiped: all responses and questions deleted");
   }
 
-
   const filteredPresentations = presentations.filter((p) => {
     if (!search.trim()) return true;
     const term = search.toLowerCase();

@@ -20,6 +20,7 @@ type SubmissionRow = {
   user_id: string;
   presentation_id: string;
   score: number;
+  response_seconds?: number;
   submitted_at: string;
 };
 type ProfileRow = {
@@ -95,7 +96,7 @@ export default function AdminClient({
     const [{ data: subs }, { data: profs }] = await Promise.all([
       supabase
         .from("submissions")
-        .select("id, user_id, presentation_id, score, submitted_at")
+        .select("id, user_id, presentation_id, score, response_seconds, submitted_at")
         .order("submitted_at", { ascending: false }),
       supabase.from("profiles").select("user_id, display_name, email"),
     ]);
@@ -398,16 +399,25 @@ export default function AdminClient({
     const pSubs = submissions.filter((s) => s.presentation_id === p.id);
     const count = pSubs.length;
     const totalScore = pSubs.reduce((sum, s) => sum + (s.score || 0), 0);
-    const avgScore = count > 0 ? (totalScore / count).toFixed(2) : "0.00";
-    return { ...p, count, totalScore, avgScore };
+    const avgNum = count > 0 ? totalScore / count : 0;
+    const avgScore = avgNum.toFixed(2);
+    const avgSec = count > 0 ? Math.round(pSubs.reduce((sum, s) => sum + (s.response_seconds || 0), 0) / count) : 999999;
+    return { ...p, count, totalScore, avgNum, avgScore, avgSec };
   });
 
   const displayedPresentationStats = sortByScore
-    ? [...presentationStats].sort((a, b) => b.totalScore - a.totalScore || b.count - a.count || a.number - b.number)
+    ? [...presentationStats].sort(
+        (a, b) =>
+          b.totalScore - a.totalScore ||
+          b.avgNum - a.avgNum ||
+          b.count - a.count ||
+          a.avgSec - b.avgSec ||
+          a.number - b.number
+      )
     : presentationStats;
 
   // Compute delegate leaderboard
-  const delegateMap: Record<string, { userId: string; name: string; rounds: number; totalScore: number }> = {};
+  const delegateMap: Record<string, { userId: string; name: string; rounds: number; totalScore: number; totalSeconds: number }> = {};
   for (const s of submissions) {
     if (!delegateMap[s.user_id]) {
       const pr = profiles[s.user_id];
@@ -416,13 +426,15 @@ export default function AdminClient({
         name: pr?.display_name || pr?.email || `Delegate (${s.user_id.slice(0, 6)})`,
         rounds: 0,
         totalScore: 0,
+        totalSeconds: 0,
       };
     }
     delegateMap[s.user_id].rounds += 1;
     delegateMap[s.user_id].totalScore += s.score || 0;
+    delegateMap[s.user_id].totalSeconds += s.response_seconds || 0;
   }
   const delegateStandings = Object.values(delegateMap).sort(
-    (a, b) => b.totalScore - a.totalScore || b.rounds - a.rounds
+    (a, b) => b.totalScore - a.totalScore || a.totalSeconds - b.totalSeconds || a.rounds - b.rounds
   );
 
   return (
@@ -619,7 +631,7 @@ export default function AdminClient({
                         <div style={{ minWidth: 0 }}>
                           <span style={{ fontSize: "13px", fontWeight: 900, color: "#dc2626", marginRight: "8px" }}>#{idx + 1}</span>
                           <span style={{ fontSize: "14px", fontWeight: 700 }}>{d.name}</span>
-                          <div style={{ fontSize: "11px", color: "#a8a29e", marginTop: "2px" }}>{d.rounds} presentation(s) answered</div>
+                          <div style={{ fontSize: "11px", color: "#a8a29e", marginTop: "2px" }}>{d.rounds} presentation(s) · {d.totalSeconds}s total</div>
                         </div>
                         <div style={{ fontSize: "15px", fontWeight: 900, color: "#f8fafc" }}>{d.totalScore} pts</div>
                       </div>

@@ -356,13 +356,7 @@ export default function AdminClient({
       return;
     }
     setBusyKey("reset-responses");
-    const { error } = await supabase
-      .from("submissions")
-      .delete()
-      .neq("id", "00000000-0000-0000-0000-000000000000");
-    await supabase
-      .from("event_state")
-      .upsert({ id: 1, active_presentation_id: null, is_accepting: false, updated_at: new Date().toISOString() }, { onConflict: "id" });
+    const { error } = await supabase.rpc("admin_clear_session", { p_delete_questions: false });
     setBusyKey(null);
     setConfirmResetResponses(false);
     if (error) {
@@ -380,21 +374,11 @@ export default function AdminClient({
       return;
     }
     setBusyKey("wipe-all");
-    const { error: subErr } = await supabase
-      .from("submissions")
-      .delete()
-      .neq("id", "00000000-0000-0000-0000-000000000000");
-    const { error: qErr } = await supabase
-      .from("questions")
-      .delete()
-      .neq("id", "00000000-0000-0000-0000-000000000000");
-    await supabase
-      .from("event_state")
-      .upsert({ id: 1, active_presentation_id: null, is_accepting: false, updated_at: new Date().toISOString() }, { onConflict: "id" });
+    const { error } = await supabase.rpc("admin_clear_session", { p_delete_questions: true });
     setBusyKey(null);
     setConfirmWipeAll(false);
-    if (subErr || qErr) {
-      flash(`Wipe error: ${subErr?.message || qErr?.message}`);
+    if (error) {
+      flash(`Wipe error: ${error.message}`);
       return;
     }
     setActiveId(null);
@@ -402,6 +386,7 @@ export default function AdminClient({
     if (selectedId) setDrafts(buildEmptySlots(selectedId));
     flash("Session wiped: all responses and questions deleted");
   }
+
 
   const filteredPresentations = presentations.filter((p) => {
     if (!search.trim()) return true;
